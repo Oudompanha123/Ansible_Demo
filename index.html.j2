@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site_title }}</title>
+  <style>
+    body { font-family: "Noto Sans Khmer", "Khmer OS", sans-serif; line-height: 1.9; max-width: 36rem; margin: 3rem auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+  <h1>{{ site_title }}</h1>
+  <p>ទំព័រនេះត្រូវបានបង្កើតដោយ Ansible។ Ansible អាចជួយអ្នក៖</p>
+  <ul>
+{% for item in services %}
+    <li>{{ item }}</li>
+{% endfor %}
+  </ul>
+</body>
+</html>

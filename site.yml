@@ -1,0 +1,32 @@
+- name: បង្កើតគេហទំព័រសាកល្បង
+  hosts: demo
+  gather_facts: false
+
+  # អថេរ៖ ប្ដូរតម្លៃនៅទីនេះ រួចដំណើរការម្ដងទៀត
+  vars:
+    site_dir: "{{ playbook_dir }}/website"
+    site_title: "សួស្ដី Ansible"
+    services:
+      - ដំឡើងកម្មវិធី
+      - កំណត់រចនាសម្ព័ន្ធ server
+      - ដាក់ឱ្យដំណើរការគេហទំព័រ
+
+  tasks:
+    - name: ១. បង្កើតថតសម្រាប់គេហទំព័រ
+      ansible.builtin.file:
+        path: "{{ site_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: ២. បង្កើតទំព័រ HTML ពី template
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: "{{ site_dir }}/index.html"
+        mode: "0644"
+      notify: ជូនដំណឹងថាទំព័របានផ្លាស់ប្ដូរ
+
+  # Handler ដំណើរការតែពេលមានការផ្លាស់ប្ដូរ
+  handlers:
+    - name: ជូនដំណឹងថាទំព័របានផ្លាស់ប្ដូរ
+      ansible.builtin.debug:
+        msg: "គេហទំព័រត្រូវបានធ្វើបច្ចុប្បន្នភាព!"
